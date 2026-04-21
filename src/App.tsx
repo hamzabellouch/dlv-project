@@ -260,22 +260,46 @@ export default function App() {
                Authentication & Cookies
              </div>
              
-             <div className="bg-card border border-border-subtle rounded-xl p-6">
+            <div className="bg-card border border-border-subtle rounded-xl p-6">
                 <h3 className="text-[14px] font-medium mb-2 text-text-main">Netscape HTTP Cookie File</h3>
                 <p className="text-[13px] text-text-dim mb-4 leading-relaxed">
                   To bypass "Sign in to confirm you're not a bot" errors or access age-restricted/private videos, export your YouTube cookies to a <code className="bg-bg px-1.5 py-0.5 rounded text-accent">cookies.txt</code> file and paste the contents below. 
-                  You can use browser extensions like <strong>Get cookies.txt LOCALLY</strong> to generate this file.
+                  Due to browser security policies, web apps cannot automatically extract cookies from other tabs.
                 </p>
+
+                <div className="mb-4 flex flex-col gap-3 p-4 bg-bg border border-border-subtle rounded-lg">
+                   <div className="text-[13px] font-medium text-text-main flex items-center mb-1">
+                      <Youtube className="w-4 h-4 mr-2" />
+                      How to get cookies:
+                   </div>
+                   <ol className="text-[12px] text-text-dim list-decimal pl-5 space-y-2">
+                     <li>
+                       Install a browser extension like <a href="https://chrome.google.com/webstore/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc" target="_blank" rel="noreferrer" className="text-accent hover:underline">Get cookies.txt LOCALLY</a>.
+                     </li>
+                     <li>
+                        <button 
+                          onClick={() => window.open('https://www.youtube.com', 'YouTube', 'width=800,height=600,scrollbars=yes')}
+                          className="px-2 py-1 bg-[#1a1a1c] hover:bg-[#2c2c2e] border border-border-subtle rounded text-text-main inline-flex items-center ml-1 transition-colors"
+                        >
+                          <LinkIcon className="w-3 h-3 mr-1" />
+                          Open YouTube in a Mini-Window
+                        </button>
+                     </li>
+                     <li>Log in to your account if needed.</li>
+                     <li>Click the extension icon to copy the Netscape cookies.</li>
+                     <li>Paste the cookies in the text box below.</li>
+                   </ol>
+                </div>
 
                 {cookiesActive && (
                   <div className="mb-4 bg-[#1a2e1d] text-[#4ade80] border border-[#4ade80]/20 px-4 py-3 rounded-md flex items-center text-[12px] font-medium">
-                    <CheckCircle2 className="w-4 h-4 mr-2" />
+                    <CheckCircle2 className="w-4 h-4 mr-2 flex-shrink-0" />
                     Custom cookies are currently saved on the server and are actively being injected into yt-dlp queries!
                   </div>
                 )}
                 
                 <textarea 
-                  className="w-full h-64 bg-bg border border-border-subtle rounded-md p-4 font-mono text-[11px] text-text-main outline-none focus:border-accent transition-colors resize-none placeholder-text-dim/40"
+                  className="w-full h-48 bg-bg border border-border-subtle rounded-md p-4 font-mono text-[11px] text-text-main outline-none focus:border-accent transition-colors resize-none placeholder-text-dim/40"
                   placeholder="# Netscape HTTP Cookie File&#10;# https://curl.haxx.se/rfc/cookie_spec.html&#10;# This is a generated file!  Do not edit.&#10;&#10;.youtube.com	TRUE	/	TRUE	1744933932	LOGIN_INFO	AFmmF2s...&#10;.youtube.com	TRUE	/	TRUE	1744933932	SID	g.a000nAh....&#10;"
                   value={cookiesText}
                   onChange={(e) => setCookiesText(e.target.value)}
